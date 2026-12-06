@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/128/15410/15410009.png">
+    <title>Lanches da Rô 🤤</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            /* Degradê de fundo idêntico ao solicitado anteriormente */
+            background: linear-gradient(#df0404 1%, #f33b3b 30%, #e2931b 80%, #e9ab26 90%);
+            background-attachment: fixed;
+            font-family: Arial, sans-serif;
+        }
+
+        /* --- BARRA SUPERIOR --- */
+        .barra-superior {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #e63900;
+            padding: 15px 40px;
+            width: 100%;
+            border-bottom: 2px solid #b32d00;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        .menu-links {
+            display: flex;
+            list-style-type: none;
+            gap: 40px;
+        }
+
+        .menu-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .menu-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- MENU DROPDOWN (CONTATO E LOCAL) NO HOVER --- */
+        .container-menu-direito {
+            position: relative;
+        }
+
+        .icon-menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .icon-menu span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: #fff;
+            border-radius: 2px;
+        }
+
+        /* Caixa que esconde as opções de Contato e Local */
+        .dropdown-opcoes {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background-color: #e63900;
+            min-width: 130px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+            border-radius: 5px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .dropdown-opcoes a {
+            display: block;
+            color: #fff;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #cc3300;
+        }
+
+        .dropdown-opcoes a:hover {
+            background-color: #e9ab26;
+            color: #000;
+        }
+
+        /* Mostra o menu quando o mouse passa por cima do container */
+        .container-menu-direito:hover .dropdown-opcoes {
+            display: block;
+        }
+
+        /* --- CONTEÚDO PRINCIPAL --- */
+        .conteudo-principal {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 50px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .texto-apresentacao {
+            color: #fff;
+        }
+
+        .texto-apresentacao p.sub-topo {
+            font-size: 1rem;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .texto-apresentacao h1 {
+            font-size: 3.5rem;
+            font-style: italic;
+            font-weight: normal;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .texto-apresentacao p.sub-baixo {
+            font-size: 1.1rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .imagem-hamburguer img {
+            width: 420px;
+            max-width: 100%;
+            filter: drop-shadow(0 15px 15px rgba(0,0,0,0.3));
+        }
+
+        /* --- MINI CARDS DE PRODUTOS --- */
+        .mini-cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 10px;
+            width: 80px;
+            height: 80px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <header class="barra-superior">
+        <a href="#" class="logo">LANCHES DA RÔ</a>
+
+        <ul class="menu-links">
+            <li><a href="#">Início</a></li>
+            <li><a href="#">Cardápio</a></li>
+            <li><a href="#">Sobre</a></li>
+        </ul>
+
+        <!-- MENU DIREITO COM HOVER PARA CONTATO E LOCAL -->
+        <div class="container-menu-direito">
+            <div class="icon-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="dropdown-opcoes">
+                <a href="#">Contato</a>
+                <a href="#">Local</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL (BANNER) -->
+    <main class="conteudo-principal">
+        <div class="texto-apresentacao">
+            <p class="sub-topo">Sua fome merece o melhor</p>
+            <h1>Lanche da região</h1>
+            <p class="sub-baixo">Sinta o sabor, junte-se ao club!</p>
+        </div>
+        <div class="imagem-hamburguer">
+            <!-- Imagem ilustrativa de hambúrguer baseada na referência -->
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Hambúrguer Artesanal">
+        </div>
+    </main>
+
+    <!-- MINI CARDS DE PRODUTOS -->
+    <div class="mini-cards">
+        <div class="card"><img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=200&q=80" alt="Salgado"></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=200&q=80" alt="Lanche"></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=200&q=80" alt="Doce"></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=200&q=80" alt="Coxinha"></div>
+    </div>
+
+    <!-- RODAPÉ COM ENDEREÇO -->
+    <footer>
+        <p>Av. Melo Peixoto, próx. ao INSS. Boa Vista - Garanhuns</p>
+    </footer>
+
+</body>
+</html>
