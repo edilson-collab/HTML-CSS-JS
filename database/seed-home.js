@@ -57,47 +57,47 @@ const imagens = [
         ordem: 4
     },
     {
-    nome: 'pao-inferior',
-    endereco: 'https://lh3.googleusercontent.com/d/1V37zUbIPt1C0LboAPTXjs2GEnUo8V0tK',
-    secao: 'hamburguer',
-    ordem: 1
-},
-{
-    nome: 'carne',
-    endereco: 'https://lh3.googleusercontent.com/d/1znri6fF-LnBpfWalq2w9HsuXboSluSRI',
-    secao: 'hamburguer',
-    ordem: 2
-},
-{
-    nome: 'queijo',
-    endereco: 'https://lh3.googleusercontent.com/d/16Wl4mdtBu9Sv9KhUJCJIzWTmPf5b4yBn',
-    secao: 'hamburguer',
-    ordem: 3
-},
-{
-    nome: 'alface',
-    endereco: 'https://lh3.googleusercontent.com/d/1rYkUb-PoZhh2EQYIrHJLy0XA9jW__Srz',
-    secao: 'hamburguer',
-    ordem: 4
-},
-{
-    nome: 'tomate',
-    endereco: 'https://lh3.googleusercontent.com/d/1vVFLwsxPvGMZUCgKxnmSL0LS0c1cAKRW',
-    secao: 'hamburguer',
-    ordem: 5
-},
-{
-    nome: 'cebola',
-    endereco: 'https://lh3.googleusercontent.com/d/11hRJcZF3PAu0hsYf9ZQYQH91iJB-xcnC',
-    secao: 'hamburguer',
-    ordem: 6
-},
-{
-    nome: 'pao-superior',
-    endereco: 'https://lh3.googleusercontent.com/d/1kEMmlwf4-qgJ-NE7f9L2934Rf7NRE-an',
-    secao: 'hamburguer',
-    ordem: 7
-}
+        nome: 'pao-inferior',
+        endereco: 'https://lh3.googleusercontent.com/d/1V37zUbIPt1C0LboAPTXjs2GEnUo8V0tK',
+        secao: 'hamburguer',
+        ordem: 1
+    },
+    {
+        nome: 'carne',
+        endereco: 'https://lh3.googleusercontent.com/d/1znri6fF-LnBpfWalq2w9HsuXboSluSRI',
+        secao: 'hamburguer',
+        ordem: 2
+    },
+    {
+        nome: 'queijo',
+        endereco: 'https://lh3.googleusercontent.com/d/16Wl4mdtBu9Sv9KhUJCJIzWTmPf5b4yBn',
+        secao: 'hamburguer',
+        ordem: 3
+    },
+    {
+        nome: 'alface',
+        endereco: 'https://lh3.googleusercontent.com/d/1rYkUb-PoZhh2EQYIrHJLy0XA9jW__Srz',
+        secao: 'hamburguer',
+        ordem: 4
+    },
+    {
+        nome: 'tomate',
+        endereco: 'https://lh3.googleusercontent.com/d/1vVFLwsxPvGMZUCgKxnmSL0LS0c1cAKRW',
+        secao: 'hamburguer',
+        ordem: 5
+    },
+    {
+        nome: 'cebola',
+        endereco: 'https://lh3.googleusercontent.com/d/11hRJcZF3PAu0hsYf9ZQYQH91iJB-xcnC',
+        secao: 'hamburguer',
+        ordem: 6
+    },
+    {
+        nome: 'pao-superior',
+        endereco: 'https://lh3.googleusercontent.com/d/1kEMmlwf4-qgJ-NE7f9L2934Rf7NRE-an',
+        secao: 'hamburguer',
+        ordem: 7
+    }
 ];
 
 db.serialize(() => {

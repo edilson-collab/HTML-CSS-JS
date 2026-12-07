@@ -9,8 +9,22 @@ async function carregarImagensHome() {
 
         const imagens = await resposta.json();
 
+        // Função para criar imagens
+        function criarImagem(endereco, nome, classe = '') {
+            const img = document.createElement('img');
+
+            img.src = endereco;
+            img.alt = nome;
+            img.className = classe;
+            img.loading = 'lazy';
+
+            return img;
+        }
+
         // Imagens do hambúrguer
-        const ingredientes = imagens.filter(img => img.secao === 'hamburguer');
+        const ingredientes = imagens.filter(
+            img => img.secao === 'hamburguer'
+        );
 
         const ordemIngredientes = [
             'pao-inferior',
@@ -24,38 +38,73 @@ async function carregarImagensHome() {
 
         const hamburguer = document.querySelector('.hamburguer-animado');
 
-        hamburguer.innerHTML = ordemIngredientes.map(ingrediente => {
-            const imagem = ingredientes.find(img => img.nome === ingrediente);
+        if (hamburguer) {
+            hamburguer.replaceChildren();
 
-            if (!imagem) return '';
+            ordemIngredientes.forEach(ingrediente => {
+                const imagem = ingredientes.find(
+                    img => img.nome === ingrediente
+                );
 
-            return `
-        <img
-            src="${imagem.endereco}"
-            class="camada ${ingrediente}"
-            alt="${ingrediente}" > `;
-        }).join('');
+                if (!imagem) return;
 
-        const miniaturas = imagens.filter(img => img.secao === 'miniaturas');
+                hamburguer.appendChild(
+                    criarImagem(
+                        imagem.endereco,
+                        ingrediente,
+                        `camada ${ingrediente}`
+                    )
+                );
+            });
+        }
 
-        document.getElementById('lista-miniaturas').innerHTML =
-            miniaturas.map(img => `
-                <div class="card">
-                    <img src="${img.endereco}" alt="${img.nome}">
-                </div>
-            `).join('');
+        // Miniaturas
+        const miniaturas = imagens.filter(
+            img => img.secao === 'miniaturas'
+        );
+
+        const listaMiniaturas = document.getElementById('lista-miniaturas');
+
+        if (listaMiniaturas) {
+            listaMiniaturas.replaceChildren();
+
+            miniaturas.forEach(img => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                card.appendChild(
+                    criarImagem(img.endereco, img.nome)
+                );
+
+                listaMiniaturas.appendChild(card);
+            });
+        }
 
         // Combos
-        const combos = imagens.filter(img => img.secao === 'combos');
+        const combos = imagens.filter(
+            img => img.secao === 'combos'
+        );
 
-        document.getElementById('lista-combos').innerHTML =
-            combos.map(img => `
-                <div class="combo-card">
-                    <div class="combo-imagens">
-                        <img src="${img.endereco}" alt="${img.nome}">
-                    </div>
-                </div>
-            `).join('');
+        const listaCombos = document.getElementById('lista-combos');
+
+        if (listaCombos) {
+            listaCombos.replaceChildren();
+
+            combos.forEach(img => {
+                const card = document.createElement('div');
+                card.className = 'combo-card';
+
+                const container = document.createElement('div');
+                container.className = 'combo-imagens';
+
+                container.appendChild(
+                    criarImagem(img.endereco, img.nome)
+                );
+
+                card.appendChild(container);
+                listaCombos.appendChild(card);
+            });
+        }
 
     } catch (erro) {
         console.error('Erro ao carregar imagens:', erro);

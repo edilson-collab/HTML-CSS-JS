@@ -1,5 +1,5 @@
 
-const db = require('./db');
+import db from './db.js';
 
 const produtos = [
     // SALGADOS

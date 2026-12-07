@@ -86,68 +86,71 @@
     </footer>
 
 <script>
+
+async function carregarCategoria(categoria, idLista) {
+    const resposta = await fetch(`/api/lanches/${categoria}`);
+
+    if (!resposta.ok) {
+        throw new Error(`Erro ao carregar ${categoria}`);
+    }
+
+    const produtos = await resposta.json();
+
+    const lista = document.getElementById(idLista);
+
+    lista.replaceChildren();
+
+    produtos.forEach(produto => {
+        const item = document.createElement('div');
+        item.className = 'top-img';
+
+        const imagem = document.createElement('img');
+        imagem.src = produto.imagem || '';
+        imagem.alt = produto.nome;
+        imagem.loading = 'lazy';
+
+        const texto = document.createElement('div');
+        texto.className = 'top-text';
+
+        const nome = document.createElement('h3');
+        nome.textContent = produto.nome;
+
+        const descricao = document.createElement('p');
+        descricao.textContent = produto.descricao || '';
+
+        const preco = document.createElement('p');
+        preco.className = 'preco-produto';
+
+        preco.textContent = 'R$ ' + Number(produto.preco)
+            .toFixed(2).replace('.', ',');
+
+        texto.append(nome, descricao, preco);
+        item.append(imagem, texto);
+
+        lista.appendChild(item);
+    });
+}
+
 async function carregarCardapio() {
     const mensagem = document.getElementById('mensagem-erro');
 
     try {
-        const resposta = await fetch('/api/lanches');
+        mensagem.textContent = '';
 
-        if (!resposta.ok) {
-            throw new Error('Erro ao consultar cardápio');
-        }
-
-        const produtos = await resposta.json();
-
-        const listas = {
-            'Salgados': document.getElementById('lista-salgados'),
-            'Doces': document.getElementById('lista-doces'),
-            'Bebidas': document.getElementById('lista-bebidas')
-        };
-
-        Object.values(listas).forEach(lista => {
-            lista.replaceChildren();
-        });
-
-        produtos.forEach(produto => {
-            const destino = listas[produto.categoria];
-
-            if (!destino) return;
-
-            const item = document.createElement('div');
-            item.className = 'top-img';
-
-            const imagem = document.createElement('img');
-            imagem.src = produto.imagem || '';
-            imagem.alt = produto.nome;
-            imagem.loading = 'lazy';
-
-            const texto = document.createElement('div');
-            texto.className = 'top-text';
-
-            const nome = document.createElement('h3');
-            nome.textContent = produto.nome;
-
-            const descricao = document.createElement('p');
-            descricao.textContent = produto.descricao || '';
-
-            const preco = document.createElement('p');
-            preco.className = 'preco-produto';
-            preco.textContent = 'R$ ' + Number(produto.preco)
-                .toFixed(2).replace('.', ',');
-
-            texto.append(nome, descricao, preco);
-            item.append(imagem, texto);
-            destino.appendChild(item);
-        });
+        await carregarCategoria('Salgados', 'lista-salgados');
+        await carregarCategoria('Doces', 'lista-doces');
+        await carregarCategoria('Bebidas', 'lista-bebidas');
 
     } catch (erro) {
         console.error(erro);
+
         mensagem.textContent =
             'Não foi possível carregar o cardápio.';
     }
 }
 
 carregarCardapio();
+
 </script>
 
 </body>
