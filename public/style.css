@@ -153,7 +153,7 @@ html {
 
 .texto-apresentacao h1 {
     font-family: "Sansita Swashed";
-    font-size: 3.5rem;
+    font-size: 4.5rem;
     font-style: italic;
     font-weight: 800px;
     margin-bottom: 45px;
@@ -197,6 +197,15 @@ html {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.10);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
 }
 
 .local {
@@ -263,6 +272,8 @@ html {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
+    justify-items: center;
+    align-items: center;
 }
 
 .combo-card:hover {
@@ -273,16 +284,25 @@ html {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 15px 10px;
-    width: 260px;
-    height: 160px;
+    padding: 10px;
+    width: 100%;
+    height: 220px;
 }
 
 .combo-imagens img {
     width: 200px;
-    height: 210px;
+    height: 190px;
+    object-fit: contain;
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+.combo-imagens img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.combo-imagens img:hover {
+    transform: scale(1.10);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
 }
 
 /* RESPONSIVIDADE */
@@ -680,5 +700,136 @@ html {
     .top-text .preco-produto {
         font-size: 1rem;
         padding: 6px 11px;
+    }
+}
+
+/* ANIMAÇÃO DO HAMBÚRGUER */
+
+.hamburguer-animado {
+    position: relative;
+    top: 50px;
+    width: 520px;
+    height: 450px;
+}
+
+.hamburguer-animado .camada {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    left: 0;
+    top: 0;
+    filter: drop-shadow(0px 10px 5px rgba(0, 0, 0, 0.25));
+}
+
+/* POSICIONAMENTO DAS CAMADAS */
+
+.hamburguer-animado .pao-inferior {
+    z-index: 1;
+    transform: translateY(100px);
+}
+
+.hamburguer-animado .carne {
+    z-index: 2;
+    transform: translateY(65px);
+}
+
+.hamburguer-animado .queijo {
+    z-index: 3;
+    transform: translateY(35px);
+}
+
+.hamburguer-animado .alface {
+    z-index: 4;
+    transform: translateY(5px);
+}
+
+.hamburguer-animado .tomate {
+    z-index: 5;
+    transform: translateY(-25px);
+}
+
+.hamburguer-animado .cebola {
+    z-index: 6;
+    transform: translateY(-55px);
+}
+
+.hamburguer-animado .pao-superior {
+    z-index: 7;
+    transform: translateY(-95px);
+}
+
+/* ANIMAÇÃO AUTOMÁTICA DO HAMBÚRGUER */
+
+.hamburguer-animado .camada {
+    opacity: 0;
+    animation: montarHamburguer 10s linear infinite;   
+}
+
+.hamburguer-animado .pao-inferior {
+    animation-delay: 1.6s;
+}
+
+.hamburguer-animado .carne {
+    animation-delay: 1.5s;
+}
+
+.hamburguer-animado .queijo {
+    animation-delay: 2.0s;
+}
+
+.hamburguer-animado .alface {
+    animation-delay: 1.5s;
+}
+
+.hamburguer-animado .tomate {
+    animation-delay: 1s;
+}
+
+.hamburguer-animado .cebola {
+    animation-delay: 0.5s;
+}
+
+.hamburguer-animado .pao-superior {
+    animation-delay: 0s;
+}
+
+@keyframes montarHamburguer {
+    0% {
+        opacity: 0;
+        translate: 0 -180px;
+    }
+
+    8% {
+        opacity: 1;
+        translate: 0 25px;
+    }
+
+    12% {
+        translate: 0 -12px;
+    }
+
+    16% {
+        translate: 0 5px;
+    }
+
+    20%, 70% {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    80% {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    90% {
+        opacity: 0;
+        translate: 0 10px;
+    }
+
+    100% {
+        opacity: 0;
+        translate: 0 10px;
     }
 }

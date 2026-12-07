@@ -12,9 +12,6 @@ const __dirname = path.dirname(__filename);
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.get('/ola', (req, res) => {
-    res.json({ mensagem: 'Olá Mundo' });
-});
 
 app.get('/api/lanches', (req, res) => {
     db.all('SELECT * FROM lanches ORDER BY categoria, nome', [], (err, produtos) => {
@@ -40,6 +37,25 @@ app.get('/api/lanches/:categoria', (req, res) => {
         }
     );
 });
+
+
+app.get('/api/imagens-home', (req, res) => {
+    db.all(
+        'SELECT * FROM imagens_home ORDER BY secao, ordem',
+        [],
+        (err, imagens) => {
+            if (err) {
+                console.error(err.message);
+                return res.status(500).json({
+                    erro: 'Erro ao consultar imagens da página inicial'
+                });
+            }
+
+            res.json(imagens);
+        }
+    );
+});
+
 
 app.listen(9000, () => {
     console.log('Servidor executando na porta 9000...');
